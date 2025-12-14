@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% load widget_tweaks %}
+{% block title %}Creat new topic {% endblock %}
+{% block breadcrumb %}
+
+<li class="breadcrumb-item"><a href="{% url 'home' %}">Boards</a></li>
+<li class="breadcrumb-item "><a href="{% url 'board_topic' board.pk %}">{{board.name}}</a></li>
+<li class="breadcrumb-item active">New topic</li>
+
+{% endblock  %}
+
+{% block content %}
+
+<form method="post" novalidate>
+    {% csrf_token %}
+    <!-- <div>
+        <label for="id_subject">Subject</label>
+        <input type="text" name="subject" id="id_subject" class="form-control"> 
+    </div>
+    
+    <div>
+        <label for="id_message">Message</label>
+        <textarea name="message" id="id_message" rows="5"class="form-control"></textarea>     
+    </div> -->
+    <!-- ----------------------------------------------------------------- -->
+
+    {% include "includes/form.html" %}
+    <button type="submit" class="btn btn-success">Add</button>
+
+</form>
+
+{% endblock  %}
